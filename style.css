@@ -1,3 +1,20 @@
-h1{
-  color: red;
+html{
+  font-family: sans-serif;
+}
+
+table{
+  width: 70%;
+  border-collapse: collapse;
+  border: 1px solid rgb(200 200 200);
+}
+
+th{
+  text-align: left;
+  background-color: rgb(220 220 220 / 0.5);
+}
+
+th,
+td {
+  border: 1px solid rgb(190 190 190);
+  padding: 10px;
 }
