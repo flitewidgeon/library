@@ -18,3 +18,27 @@ td {
   border: 1px solid rgb(190 190 190);
   padding: 10px;
 }
+
+button{
+  padding: 5px 15px;
+  margin: 15px 0;
+}
+
+
+
+label{
+  display: inline-block;
+  min-width: 100px;
+  text-align: right;
+}
+
+input[type='text']{
+  width: 300px;
+  margin-bottom: 10px;
+}
+
+.button-group{
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

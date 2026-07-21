@@ -1,5 +1,10 @@
 const myLibrary = [];
 const table = document.querySelector('table');
+const dialog = document.querySelector('dialog');
+
+const newBtn = document.querySelector('#new');
+const closeBtn = document.querySelector('#close');
+const submitBtn = document.querySelector('#submit');
 
 function Book(title, author, pageCount, haveRead) {
   this.id = crypto.randomUUID();
@@ -12,6 +17,7 @@ function Book(title, author, pageCount, haveRead) {
 function addBookToLibrary(title, author, pageCount, haveRead){
   const book = new Book(title, author, pageCount, haveRead);
   myLibrary.push(book);
+  return book;
 }
 
 
@@ -30,8 +36,20 @@ function displayBook(book){
 }
 
 
-addBookToLibrary('The Hobbit', 'J.R.R. Tolkien', 300, true);
-addBookToLibrary('Lord of the Flies', 'William Golding', 224, true);
+newBtn.addEventListener('click', () => dialog.showModal());
+closeBtn.addEventListener('click', () => dialog.close());
 
+submitBtn.addEventListener('click', (event) =>{
+  event.preventDefault();
+  const form = document.querySelector('form');
+  const title = document.querySelector('#title').value;
+  const author = document.querySelector('#author').value;
+  const pageCount = document.querySelector('#page-count').value;
+  const haveRead = document.querySelector('#have-read').checked? 'Y' : 'N';
+  const newBook = addBookToLibrary(title, author, pageCount, haveRead);
+  displayBook(newBook);
+  form.reset();
+});
 
-myLibrary.forEach((book) => displayBook(book));
+// addBookToLibrary('The Hobbit', 'J.R.R. Tolkien', 300, 'Y');
+// addBookToLibrary('Lord of the Flies', 'William Golding', 224, 'Y');
