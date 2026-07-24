@@ -3,7 +3,7 @@ html{
 }
 
 table{
-  width: 900px;
+  width: 1000px;
   table-layout: fixed;
   border-collapse: collapse;
   border: 1px solid rgb(200 200 200);
@@ -20,7 +20,7 @@ td {
 }
 
 /* for some reason, tr :first-child and tr :nth-child(1)
-   mess up the button in the last cell of the table row
+   mess up the buttons in the last two cells of the table row
  */
 #title-header, 
 tr :nth-child(2){
@@ -34,7 +34,8 @@ tr :nth-child(4){
   text-align: right;
 }
 
-tr :nth-child(5){
+tr :nth-child(5),
+tr :nth-child(6){
   width: 100px;
   text-align: center;
 }
