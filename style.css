@@ -3,27 +3,50 @@ html{
 }
 
 table{
-  width: 70%;
+  width: 900px;
+  table-layout: fixed;
   border-collapse: collapse;
   border: 1px solid rgb(200 200 200);
 }
 
 th{
-  text-align: left;
   background-color: rgb(220 220 220 / 0.5);
 }
 
 th,
 td {
   border: 1px solid rgb(190 190 190);
-  padding: 10px;
+  padding: 8px;
 }
+
+/* for some reason, tr :first-child and tr :nth-child(1)
+   mess up the button in the last cell of the table row
+ */
+#title-header, 
+tr :nth-child(2){
+  width: 300px;
+  text-align: left;
+}
+
+tr :nth-child(3),
+tr :nth-child(4){
+  width: 100px;
+  text-align: right;
+}
+
+tr :nth-child(5){
+  width: 100px;
+  text-align: center;
+}
+
 
 button{
   padding: 5px 15px;
-  margin: 15px 0;
 }
 
+#new-button{
+  margin: 15px 0;
+}
 
 
 label{
